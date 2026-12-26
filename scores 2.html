@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>测试结果</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background-color: #fff5f7;
+      text-align: center;
+      padding-top: 100px;
+      font-family: Microsoft YaHei;}
+
+    h1 {
+      color: #d6336c;
+      font-size: 42px;
+      font-weight: 900;}
+
+    #score {
+      font-size: 38px;
+      font-weight: bold;
+      color: #333333;
+      margin-top: 50px;}
+
+    #message {
+      font-size: 24px;
+      color: #555555;
+      margin-top: 20px;}
+
+    button {
+      background-color: #87CEEB;
+      color: black;
+      border: 4px solid #87CEEB;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 40px;}
+
+      @media (max-width: 768px) {
+                    body {padding-left: 20px;padding-right: 20px;}
+                    h1 {font-size: 28px;}
+                    .question {font-size: 20px;}
+                    .options {flex-direction: column;align-items: center;}
+                    .options a {width: 100%;max-width: 320px;}
+                    .options button { width: 100%;font-size: 18px;
+                        padding: 14px 10px;}}
+
+  </style>
+</head>
+
+<body>
+  <h1>测试结果</h1>
+
+  <div id="score"></div>
+  <div id="message"></div>
+
+  <a href="Kendra.html"
+  onclick="localStorage.removeItem('quizAnswers');">
+    <button>再测一次</button>
+  </a >
+
+  <script>
+    const correctAnswers = {
+      1: '猪肚鸡',
+      2: '狮子座',
+      3: '姐姐',
+      4: '米菲',
+      5: '长发女',
+      6: '三文鱼',
+      7: 'Sabrina Carpenter',
+      8: '《春草闯堂》',
+      9: '守望先锋',
+      10: '哈利波特'
+    };
+
+    const userAnswers = JSON.parse(localStorage.getItem('quizAnswers') || '{}');
+    let correctCount = 0;
+
+    for (let i = 1; i <= 10; i++) {
+      if (userAnswers[i] === correctAnswers[i]) {
+        correctCount++;
+      }
+    }
+
+    const score = correctCount * 10;
+
+    document.getElementById('score').innerText = '你的得分：' + score + ' 分';
+
+    let message = '';
+
+    if (score === 100) {
+      message = '满分！你是真正的 Neyla 专家！';
+    } else if (score >= 80) {
+      message = '非常了解 Neyla！';
+    } else if (score >= 60) {
+      message = '麻麻地，继续加油！';
+    } else {
+      message = '再复习一下 Neyla 的资料吧！';
+    }
+
+    document.getElementById('message').innerText = message;
+  </script>
+</body>
+</html>

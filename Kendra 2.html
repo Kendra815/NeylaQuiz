@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <title>Meine Seite</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body{
+                background-color: aquamarine;
+                text-align: center;
+                padding-top: 80px;}
+                h1{color: blueviolet;
+                    font-size: 60px;}
+                p{color: darkmagenta;
+                    font-size: 30px;
+                    font-weight: bold;}
+                button{
+                    background-color:#e86ae2;
+                    color:whitesmoke;
+                    border:4px solid#e86ae2;
+                    padding:12px 24px;
+                    border-radius:10px;
+                    font-size:18px;
+                    font-weight: bold;
+                    cursor:pointer;}
+
+                    @media (max-width: 768px) {
+                    body {padding-left: 20px;padding-right: 20px;}
+                    h1 {font-size: 28px;}
+                    .question {font-size: 20px;}
+                    .options {flex-direction: column;align-items: center;}
+                    .options a {width: 100%;max-width: 320px;}
+                    .options button { width: 100%;font-size: 18px;
+                        padding: 14px 10px;}}
+                        
+                    </style>
+                    </head>
+            
+                <body>
+                <h1>Guten Abend</h1>
+                <p>Ich bin Neyla!!!</p>
+                <a href="quiz.html">
+                <button>点我</button>
+                </a>
+
+                <script>
+                localStorage.removeItem('quizAnswers');
+                </script>
+
+                </body>
+                </html>
+                
